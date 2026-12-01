@@ -43,3 +43,20 @@ class Usuario:
                     resultado.append(permissao)
 
         return resultado
+
+    def trocar_senha(self, atual, nova):
+        if self.conferir_senha(atual):
+            self._senha_hash = self._resumir(nova)
+            return True
+
+        return False
+
+    def para_dicionario(self):
+        return {
+            "matricula": self.matricula,
+            "nome": self.nome,
+            "papeis": self.papeis,
+            "permissoes": self.permissoes(),
+            "supervisor": self.supervisor,
+            "situacao": self.situacao,
+        }
