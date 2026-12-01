@@ -1,12 +1,29 @@
+
 # Almoxarifado
 
-**Nome:** Gustavo Amaral Kuhnen
+**Nome:** Gustavo Amaral  
 **Turma:** Vespertino
 
-## O que o projeto faz
-Back-end do almoxarifado da Empresa A: guarda os produtos de uma unidade, registra entradas e saídas, calcula o valor do estoque e monta a solicitação de compra.
+## Sobre o projeto
 
-## Como rodar o teste
+Esse projeto é um sistema de almoxarifado desenvolvido em Python. Ele permite controlar os produtos, registrar entradas e saídas do estoque, calcular o valor dos produtos e também gerenciar usuários, cargos e permissões.
+
+## Organização das pastas
+
+- `produtos`: ficam os arquivos relacionados aos produtos e ao controle do estoque.
+- `usuarios`: ficam os arquivos de usuários, cargos e permissões.
+- `testes`: ficam os arquivos usados para testar se o sistema está funcionando corretamente.
+
+## Como executar os testes
+
+Para testar o almoxarifado:
+
+```bash
+python -m testes.teste_almoxarifado
 ```
-python teste_almoxarifado.py
+
+Para testar os usuários:
+
+```bash
+python -m testes.teste_usuario
 ```
