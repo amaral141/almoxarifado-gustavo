@@ -23,3 +23,23 @@ class Usuario:
 
     def tem_papel(self, papel):
         return papel in self.papeis
+
+    def pode(self, permissao):
+        if self.situacao != "ativo":
+            return False
+
+        for papel in self.papeis:
+            if permissao in PERMISSOES[papel]:
+                return True
+
+        return False
+
+    def permissoes(self):
+        resultado = []
+
+        for papel in self.papeis:
+            for permissao in PERMISSOES[papel]:
+                if permissao not in resultado:
+                    resultado.append(permissao)
+
+        return resultado
