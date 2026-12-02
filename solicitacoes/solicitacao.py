@@ -67,3 +67,31 @@ class SolicitacaoCompra:
         self.status = ANDAMENTO[posicao + 1]
         self._registrar(usuario.matricula, "Etapa concluída")
         return None
+
+    # Cancela o pedido respeitando as regras de quem abriu e do almoxarifado
+    def cancelar(self, usuario, motivo):
+        if self.status in ENCERRADOS:
+            return "Esta solicitação já está encerrada."
+        if usuario.pode("cancelar_pedido"):
+            self.status = CANCELADO
+            self._registrar(usuario.matricula, motivo)
+            return None
+        if usuario.matricula != self.solicitante:
+            return "Só quem abriu ou o almoxarifado pode cancelar."
+        if self.status != AGUARDANDO:
+            return "Depois de aprovada, só o almoxarifado pode cancelar."
+        self.status = CANCELADO
+        self._registrar(usuario.matricula, motivo)
+        return None
+
+    # Devolve um dicionário com os dados do pedido
+    def para_dicionario(self):
+        return {
+            "numero": self.numero,
+            "unidade": self.unidade,
+            "solicitante": self.solicitante,
+            "supervisor": self.supervisor,
+            "status": self.status,
+            "itens": self.itens,
+            "historico": self.historico
+        }
