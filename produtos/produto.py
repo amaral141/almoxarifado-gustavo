@@ -10,7 +10,7 @@ class Produto:
     def situacao(self):
         if self.quantidade == 0:
             return "Em falta"
-        elif self.quantidade > 4:
+        elif self.quantidade <= 4:
             return "Repor"
         else:
             return "OK"
